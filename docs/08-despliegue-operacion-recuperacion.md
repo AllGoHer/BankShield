@@ -1,10 +1,10 @@
-\# BANKSHIELD — Entregable 08
+# BANKSHIELD — Entregable 08
 
-\# Despliegue, operación y recuperación
+# Despliegue, operación y recuperación
 
 
 
-\## 1. Propósito
+## 1. Propósito
 
 
 
@@ -20,7 +20,7 @@ El objetivo es que el proyecto pueda comprenderse y operarse de manera reproduci
 
 
 
-\## 2. Entorno de ejecución
+## 2. Entorno de ejecución
 
 
 
@@ -40,15 +40,15 @@ BankShield se ejecuta localmente y utiliza contenedores Docker para desplegar lo
 
 | Orquestación local | Docker Compose |
 
-| Streaming | Apache Kafka 3.8.0 |
+| Streaming | Apache Kafka 3.9.0 |
 
 | Procesamiento | Apache Flink SQL |
 
-| Base de datos | PostgreSQL 15 |
+| Base de datos | PostgreSQL 17.11 |
 
 | Transformación | Polars |
 
-| Observabilidad | Grafana 10.4.2 |
+| Observabilidad | Grafana 13.2.4 |
 
 | Lenguaje de desarrollo | Python |
 
@@ -60,7 +60,7 @@ La arquitectura no requiere una suscripción a servicios cloud para ejecutar la 
 
 
 
-\## 3. Componentes desplegados
+## 3. Componentes desplegados
 
 
 
@@ -98,7 +98,7 @@ Los componentes Python complementan los servicios desplegados mediante Docker Co
 
 
 
-\## 4. Interfaces locales
+## 4. Interfaces locales
 
 
 
@@ -124,7 +124,7 @@ Estas direcciones corresponden al entorno local configurado para el proyecto.
 
 
 
-\## 5. Estructura operativa
+## 5. Estructura operativa
 
 
 
@@ -140,13 +140,13 @@ Los scripts de operación se encuentran en el directorio:
 
 |---|---|
 
-| `start\_bankshield.ps1` | Inicio del entorno BankShield. |
+| `start_bankshield.ps1` | Inicio del entorno BankShield. |
 
-| `stop\_bankshield.ps1` | Parada del entorno. |
+| `stop_bankshield.ps1` | Parada del entorno. |
 
 | `healthcheck.ps1` | Revisión del estado de los componentes. |
 
-| `run\_silver.ps1` | Ejecución de la transformación Bronze-to-Silver. |
+| `run_silver.ps1` | Ejecución de la transformación Bronze-to-Silver. |
 
 
 
@@ -154,7 +154,7 @@ Los scripts centralizan las operaciones habituales y reducen la necesidad de eje
 
 
 
-\## 6. Inicio del entorno
+## 6. Inicio del entorno
 
 
 
@@ -164,7 +164,7 @@ Desde el directorio raíz del proyecto, el procedimiento de inicio utiliza:
 
 ```powershell
 
-.\\scripts\\start\_bankshield.ps1
+.\scripts\start_bankshield.ps1
 
 ```
 
@@ -182,7 +182,7 @@ La disponibilidad de cada componente debe confirmarse mediante las verificacione
 
 
 
-\## 7. Verificación del estado
+## 7. Verificación del estado
 
 
 
@@ -192,7 +192,7 @@ Para consultar el estado del entorno se dispone de:
 
 ```powershell
 
-.\\scripts\\healthcheck.ps1
+.\scripts\healthcheck.ps1
 
 ```
 
@@ -218,7 +218,7 @@ Un contenedor en estado activo no demuestra por sí solo que toda la cadena de p
 
 
 
-\## 8. Operación y seguimiento
+## 8. Operación y seguimiento
 
 
 
@@ -226,7 +226,7 @@ Una vez iniciado el entorno, la operación puede supervisarse desde las interfac
 
 
 
-\### Grafana
+### Grafana
 
 
 
@@ -238,7 +238,7 @@ Permite consultar indicadores operacionales y analíticos del dashboard BankShie
 
 
 
-\### Flink
+### Flink
 
 
 
@@ -250,7 +250,7 @@ Permite observar los trabajos de procesamiento y el estado de los componentes de
 
 
 
-\### Kafka
+### Kafka
 
 
 
@@ -258,17 +258,17 @@ La distribución de eventos se realiza mediante los topics definidos:
 
 
 
-\- `bank.transactions.v1`
+- `bank.transactions.v1`
 
-\- `bank.risk-signals.v1`
+- `bank.risk-signals.v1`
 
-\- `bank.decisions.v1`
+- `bank.decisions.v1`
 
-\- `bank.dlq.v1`
+- `bank.dlq.v1`
 
 
 
-\### PostgreSQL
+### PostgreSQL
 
 
 
@@ -276,7 +276,7 @@ La base de datos permite consultar las transacciones, decisiones y modelos anal�
 
 
 
-\## 9. Ejecución de Silver
+## 9. Ejecución de Silver
 
 
 
@@ -286,7 +286,7 @@ La transformación de datos se ejecuta mediante:
 
 ```powershell
 
-.\\scripts\\run\_silver.ps1
+.\scripts\run_silver.ps1
 
 ```
 
@@ -304,7 +304,7 @@ El resultado corresponde al snapshot de aquella ejecución y no debe interpretar
 
 
 
-\## 10. Parada del entorno
+## 10. Parada del entorno
 
 
 
@@ -314,7 +314,7 @@ Para detener el entorno se utiliza:
 
 ```powershell
 
-.\\scripts\\stop\_bankshield.ps1
+.\scripts\stop_bankshield.ps1
 
 ```
 
@@ -328,7 +328,7 @@ La parada debe realizarse considerando los procesos Python y los servicios Docke
 
 
 
-\## 11. Recuperación operacional
+## 11. Recuperación operacional
 
 
 
@@ -362,7 +362,7 @@ No se afirma que el procedimiento garantice recuperación automática integral n
 
 
 
-\## 12. Persistencia y conservación de datos
+## 12. Persistencia y conservación de datos
 
 
 
@@ -382,19 +382,19 @@ Para proteger la información del proyecto se recomienda conservar:
 
 
 
-\- Configuración de Docker Compose.
+- Configuración de Docker Compose.
 
-\- Archivos de configuración y variables de entorno de ejemplo.
+- Archivos de configuración y variables de entorno de ejemplo.
 
-\- Código fuente.
+- Código fuente.
 
-\- Scripts operativos.
+- Scripts operativos.
 
-\- Archivos Bronze y Silver que se deseen mantener como evidencias.
+- Archivos Bronze y Silver que se deseen mantener como evidencias.
 
-\- Documentación y consultas SQL.
+- Documentación y consultas SQL.
 
-\- Configuración del dashboard Grafana.
+- Configuración del dashboard Grafana.
 
 
 
@@ -402,7 +402,75 @@ El archivo `.env` contiene configuración local y no debe publicarse con credenc
 
 
 
-\## 13. Seguridad operativa
+
+### 12.1. Identificación y persistencia idempotente de transacciones
+
+Durante la operación se incorporaron controles para evitar colisiones de
+identificadores cuando el productor se reinicia.
+
+**Identificación de eventos**
+
+- El productor genera `transaction_id` mediante UUID.
+- Los nuevos identificadores no dependen de un contador secuencial reiniciado.
+- Los registros históricos conservan sus identificadores originales.
+
+**Persistencia en PostgreSQL**
+
+El Transaction Writer utiliza `ON CONFLICT DO NOTHING` para tolerar conflictos
+con las restricciones únicas de `event_id` y `transaction_id`.
+
+La operación permite ignorar registros que entren en conflicto con dichas
+restricciones, evitando insertar otra fila con el mismo identificador.
+
+**Confirmación de offsets Kafka**
+
+El procedimiento implementado es:
+
+1. El consumidor obtiene un mensaje de `bank.transactions.v1`.
+2. Ejecuta la inserción en PostgreSQL.
+3. Completa la transacción de base de datos.
+4. Confirma individualmente el offset correspondiente a la partición y mensaje.
+5. Registra si la transacción fue insertada o ignorada por conflicto.
+
+Ante un error de procesamiento, el consumidor se cierra y entra en el ciclo de
+reconexión. Al no confirmar el offset pendiente, Kafka puede entregar nuevamente
+el mensaje desde la última posición confirmada.
+
+Este mecanismo reduce el riesgo de omitir mensajes por confirmaciones
+indebidamente adelantadas. La idempotencia protege la persistencia frente a
+reentregas, pero no constituye una garantía Exactly-Once end-to-end.
+
+### 12.2. Reconstrucción aislada del Transaction Writer
+
+Cuando se modifica el código del escritor, puede actualizarse únicamente ese
+servicio desde la raíz del proyecto:
+
+```powershell
+docker compose build transaction-writer
+docker compose up -d --no-deps transaction-writer
+docker compose ps transaction-writer
+```
+
+Para revisar su ejecución:
+
+```powershell
+docker logs --since 5m bankshield-transaction-writer
+```
+
+Para consultar el avance del grupo consumidor:
+
+```powershell
+docker exec bankshield-kafka /opt/kafka/bin/kafka-consumer-groups.sh `
+    --bootstrap-server localhost:9092 `
+    --describe `
+    --group bankshield-postgres-transactions-v1
+```
+
+La reconstrucción aislada evita solicitar la recreación de los demás servicios
+mediante este procedimiento. La disponibilidad efectiva debe comprobarse
+después de la operación.
+
+## 13. Seguridad operativa
 
 
 
@@ -410,19 +478,19 @@ Las siguientes prácticas forman parte de las recomendaciones de operación:
 
 
 
-\- No publicar credenciales reales.
+- No publicar credenciales reales.
 
-\- Mantener `.env` fuera del repositorio.
+- Mantener `.env` fuera del repositorio.
 
-\- Utilizar `.env.example` sin secretos.
+- Utilizar `.env.example` sin secretos.
 
-\- Evitar exponer puertos locales a redes externas innecesariamente.
+- Evitar exponer puertos locales a redes externas innecesariamente.
 
-\- No incluir datos personales reales en los escenarios sintéticos.
+- No incluir datos personales reales en los escenarios sintéticos.
 
-\- Mantener control sobre los archivos de configuración.
+- Mantener control sobre los archivos de configuración.
 
-\- Revisar los permisos de acceso a los servicios.
+- Revisar los permisos de acceso a los servicios.
 
 
 
@@ -430,7 +498,7 @@ BankShield es una plataforma demostrativa y no ha sido certificada como sistema 
 
 
 
-\## 14. Limitaciones operacionales
+## 14. Limitaciones operacionales
 
 
 
@@ -438,21 +506,21 @@ El entorno actual tiene las siguientes limitaciones:
 
 
 
-\- Ejecución local dependiente de los recursos del equipo.
+- Ejecución local dependiente de los recursos del equipo.
 
-\- Sin infraestructura de alta disponibilidad.
+- Sin infraestructura de alta disponibilidad.
 
-\- Sin SLA de producción.
+- Sin SLA de producción.
 
-\- Sin recuperación integral certificada.
+- Sin recuperación integral certificada.
 
-\- Sin garantía Exactly-Once end-to-end demostrada.
+- Sin garantía Exactly-Once end-to-end demostrada.
 
-\- Sin pruebas de carga bancaria a gran escala.
+- Sin pruebas de carga bancaria a gran escala.
 
-\- Sin despliegue cloud obligatorio.
+- Sin despliegue cloud obligatorio.
 
-\- Sin certificación de seguridad para producción.
+- Sin certificación de seguridad para producción.
 
 
 
@@ -460,7 +528,7 @@ Estas limitaciones delimitan el alcance de la solución y evitan atribuirle capa
 
 
 
-\## 15. Evolución operativa
+## 15. Evolución operativa
 
 
 
@@ -468,19 +536,19 @@ Las siguientes mejoras pueden considerarse para versiones posteriores:
 
 
 
-\- Automatizar pruebas de recuperación.
+- Automatizar pruebas de recuperación.
 
-\- Incorporar validaciones de integridad después de reinicios.
+- Incorporar validaciones de integridad después de reinicios.
 
-\- Medir tiempos de inicio y recuperación.
+- Medir tiempos de inicio y recuperación.
 
-\- Implementar procedimientos documentados de respaldo y restauración.
+- Implementar procedimientos documentados de respaldo y restauración.
 
-\- Ampliar el monitoreo de infraestructura.
+- Ampliar el monitoreo de infraestructura.
 
-\- Incorporar pruebas de carga controladas.
+- Incorporar pruebas de carga controladas.
 
-\- Formalizar procedimientos de gestión de incidentes.
+- Formalizar procedimientos de gestión de incidentes.
 
 
 
@@ -488,7 +556,7 @@ Estas mejoras representan oportunidades futuras, no funcionalidades que deban da
 
 
 
-\## 16. Conclusión
+## 16. Conclusión
 
 
 
@@ -504,9 +572,9 @@ La documentación de los procedimientos y sus limitaciones permite presentar una
 
 
 
-\*\*BANKSHIELD — Real-Time Banking Fraud Detection \& Risk Analytics\*\*
+**BANKSHIELD — Real-Time Banking Fraud Detection & Risk Analytics**
 
 
 
-\*An Open-Source, Zero-Java Streaming Platform for Financial Transaction Intelligence.\*
+*An Open-Source, Zero-Java Streaming Platform for Financial Transaction Intelligence.*
 

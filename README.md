@@ -107,6 +107,32 @@ flowchart TB
 
 *Diagrama conceptual de los flujos funcionales de BankShield.*
 
+### 4.4. Confiabilidad de eventos y persistencia
+
+BankShield incorpora controles de idempotencia y confirmación de offsets para
+reducir el riesgo de pérdida o duplicación de transacciones durante la ingesta.
+
+**Identificación de transacciones**
+- El productor genera identificadores UUID para cada nueva transacción.
+- Esto evita reutilizar identificadores secuenciales cuando el productor se reinicia.
+- Los identificadores históricos se conservan sin modificaciones.
+
+**Persistencia idempotente**
+- PostgreSQL aplica restricciones de unicidad sobre `event_id` y `transaction_id`.
+- Transaction Writer utiliza `ON CONFLICT DO NOTHING` para ignorar registros que
+  entren en conflicto con dichas restricciones.
+- La persistencia evita insertar nuevamente una transacción ya registrada.
+
+**Confirmación de offsets**
+- La escritura en PostgreSQL se completa antes de confirmar el mensaje en Kafka.
+- El consumidor confirma individualmente el offset de la partición procesada.
+- Ante un error, el consumidor se cierra y reconecta sin confirmar el mensaje
+  pendiente, permitiendo su reprocesamiento.
+
+Estos controles proporcionan persistencia idempotente en el consumidor de
+transacciones. No representan una garantía Exactly-Once de extremo a extremo
+para todos los componentes de la arquitectura.
+
 ## 5. Tecnologías utilizadas
 
 | Tecnología | Responsabilidad |

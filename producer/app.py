@@ -19,7 +19,7 @@ class BankingSimulator:
         self.rng = random.Random(SEED)
         self.customers = [f"CUS-{i:05d}" for i in range(1, CUSTOMERS + 1)]
         self.accounts = {c: f"ACC-{i:05d}" for i, c in enumerate(self.customers, 1)}
-        self.counter = 0
+        # Transaction IDs are globally unique across producer restarts.
         self.attack_customer = self.rng.choice(self.customers)
         self.attack_until = time.monotonic() + 25
 
@@ -28,7 +28,7 @@ class BankingSimulator:
         if time.monotonic() > self.attack_until:
             self.attack_customer = self.rng.choice(self.customers)
             self.attack_until = time.monotonic() + self.rng.uniform(20, 40)
-        self.counter += 1
+
         channel = self.rng.choices(CHANNELS, weights=(0.50, 0.30, 0.20), k=1)[0]
         is_attack = self.rng.random() < 0.16
         customer = self.attack_customer if is_attack else self.rng.choice(self.customers)
@@ -56,7 +56,7 @@ class BankingSimulator:
                 meta["new_device"] = new_device
         event = {
             "event_id": str(uuid.uuid4()), "schema_version":"1.0",
-            "transaction_id": f"TX-{self.counter:010d}", "customer_id": customer,
+            "transaction_id": f"TX-{uuid.uuid4().hex.upper()}", "customer_id": customer,
             "account_id": self.accounts[customer], "channel": channel,
             "transaction_type": transaction_type, "amount": amount, "currency":"PEN",
             "country":"PE", "city": self.rng.choice(CITIES),
