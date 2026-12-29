@@ -1,0 +1,399 @@
+{
+    "uid":  "bankshield-overview",
+    "title":  "BankShield | Risk Operations Overview",
+    "tags":  [
+                 "bankshield",
+                 "fraud",
+                 "risk"
+             ],
+    "timezone":  "browser",
+    "schemaVersion":  39,
+    "version":  2,
+    "refresh":  "10s",
+    "panels":  [
+                   {
+                       "id":  1,
+                       "type":  "stat",
+                       "title":  "Total risk decisions",
+                       "gridPos":  {
+                                       "h":  5,
+                                       "w":  6,
+                                       "x":  0,
+                                       "y":  0
+                                   },
+                       "datasource":  {
+                                          "type":  "postgres",
+                                          "uid":  "bankshield-postgres"
+                                      },
+                       "targets":  [
+                                       {
+                                           "rawSql":  "SELECT COUNT(*) AS value FROM risk.decisions",
+                                           "format":  "table",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       }
+                   },
+                   {
+                       "id":  2,
+                       "type":  "stat",
+                       "title":  "High / Critical decisions",
+                       "gridPos":  {
+                                       "h":  5,
+                                       "w":  6,
+                                       "x":  6,
+                                       "y":  0
+                                   },
+                       "datasource":  {
+                                          "type":  "postgres",
+                                          "uid":  "bankshield-postgres"
+                                      },
+                       "targets":  [
+                                       {
+                                           "rawSql":  "SELECT COUNT(*) AS value FROM risk.decisions WHERE risk_level IN (\u0027HIGH\u0027,\u0027CRITICAL\u0027)",
+                                           "format":  "table",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       }
+                   },
+                   {
+                       "id":  3,
+                       "type":  "stat",
+                       "title":  "Average risk score",
+                       "gridPos":  {
+                                       "h":  5,
+                                       "w":  6,
+                                       "x":  12,
+                                       "y":  0
+                                   },
+                       "datasource":  {
+                                          "type":  "postgres",
+                                          "uid":  "bankshield-postgres"
+                                      },
+                       "targets":  [
+                                       {
+                                           "rawSql":  "SELECT COALESCE(ROUND(AVG(risk_score),1),0) AS value FROM risk.decisions",
+                                           "format":  "table",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       }
+                   },
+                   {
+                       "id":  4,
+                       "type":  "stat",
+                       "title":  "Total observed amount",
+                       "gridPos":  {
+                                       "h":  5,
+                                       "w":  6,
+                                       "x":  18,
+                                       "y":  0
+                                   },
+                       "datasource":  {
+                                          "type":  "postgres",
+                                          "uid":  "bankshield-postgres"
+                                      },
+                       "targets":  [
+                                       {
+                                           "rawSql":  "SELECT COALESCE(SUM(total_amount),0) AS value FROM risk.decisions",
+                                           "format":  "table",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "currencyPEN"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       }
+                   },
+                   {
+                       "id":  5,
+                       "type":  "timeseries",
+                       "title":  "Risk decisions over time",
+                       "gridPos":  {
+                                       "h":  9,
+                                       "w":  12,
+                                       "x":  0,
+                                       "y":  5
+                                   },
+                       "datasource":  {
+                                          "type":  "postgres",
+                                          "uid":  "bankshield-postgres"
+                                      },
+                       "targets":  [
+                                       {
+                                           "rawSql":  "SELECT $__timeGroupAlias(created_at,\u00271m\u0027), COUNT(*) AS decisions FROM risk.decisions WHERE $__timeFilter(created_at) GROUP BY 1 ORDER BY 1",
+                                           "format":  "time_series",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       }
+                   },
+                   {
+                       "id":  6,
+                       "type":  "barchart",
+                       "title":  "Decisions by channel",
+                       "gridPos":  {
+                                       "h":  9,
+                                       "w":  12,
+                                       "x":  12,
+                                       "y":  5
+                                   },
+                       "datasource":  {
+                                          "type":  "postgres",
+                                          "uid":  "bankshield-postgres"
+                                      },
+                       "targets":  [
+                                       {
+                                           "rawSql":  "SELECT channel, COUNT(*) AS decisions FROM risk.decisions GROUP BY channel ORDER BY decisions DESC",
+                                           "format":  "table",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "align":  "auto",
+                                                                           "cellOptions":  {
+                                                                                               "type":  "auto"
+                                                                                           },
+                                                                           "inspect":  false
+                                                                       },
+                                                            "decimals":  2
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  7,
+                       "gridPos":  {
+                                       "y":  10,
+                                       "w":  12,
+                                       "x":  0,
+                                       "h":  9
+                                   },
+                       "datasource":  {
+                                          "type":  "postgres",
+                                          "uid":  "bankshield-postgres"
+                                      },
+                       "title":  "Gold | Transactions by Channel",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "editorMode":  "code",
+                                           "rawQuery":  true,
+                                           "datasource":  {
+                                                              "type":  "postgres",
+                                                              "uid":  "bankshield-postgres"
+                                                          },
+                                           "sql":  {
+                                                       "limit":  50,
+                                                       "columns":  [
+
+                                                                   ],
+                                                       "groupBy":  [
+
+                                                                   ]
+                                                   },
+                                           "rawSql":  "SELECT\n    channel AS \"Channel\",\n    currency AS \"Currency\",\n    SUM(transaction_count)::bigint AS \"Transactions\",\n    SUM(approved_count)::bigint AS \"Approved\",\n    SUM(declined_count)::bigint AS \"Declined\",\n    SUM(fraud_label_count)::bigint AS \"Fraud Labels\",\n    ROUND(SUM(total_amount), 2) AS \"Total Amount\",\n    ROUND(AVG(average_amount), 2) AS \"Average Amount\"\nFROM analytics.gold_transaction_metrics\nGROUP BY channel, currency\nORDER BY channel, currency;",
+                                           "format":  "table"
+                                       }
+                                   ],
+                       "type":  "table",
+                       "options":  {
+                                       "showHeader":  true,
+                                       "footer":  {
+                                                      "countRows":  false,
+                                                      "reducer":  [
+
+                                                                  ],
+                                                      "show":  false
+                                                  },
+                                       "cellHeight":  "sm"
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "decimals":  2,
+                                                            "min":  0,
+                                                            "unit":  "percent",
+                                                            "max":  100
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  8,
+                       "gridPos":  {
+                                       "y":  10,
+                                       "w":  12,
+                                       "x":  12,
+                                       "h":  9
+                                   },
+                       "datasource":  {
+                                          "type":  "postgres",
+                                          "uid":  "bankshield-postgres"
+                                      },
+                       "title":  "Gold | Fraud Detection Effectiveness (%)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "editorMode":  "code",
+                                           "rawQuery":  true,
+                                           "datasource":  {
+                                                              "type":  "postgres",
+                                                              "uid":  "bankshield-postgres"
+                                                          },
+                                           "sql":  {
+                                                       "limit":  50,
+                                                       "columns":  [
+
+                                                                   ],
+                                                       "groupBy":  [
+
+                                                                   ]
+                                                   },
+                                           "rawSql":  "SELECT\n    channel AS \"Channel\",\n    ROUND(precision * 100, 2) AS \"Precision\",\n    ROUND(recall * 100, 2) AS \"Recall\"\nFROM analytics.gold_fraud_evaluation\nORDER BY channel;",
+                                           "format":  "table"
+                                       }
+                                   ],
+                       "type":  "barchart",
+                       "options":  {
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   },
+                                       "orientation":  "auto",
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "groupWidth":  0.7,
+                                       "barWidth":  0.97,
+                                       "xField":  "Channel",
+                                       "showValue":  "auto",
+                                       "stacking":  "none"
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "min":  0,
+                                                            "decimals":  0
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  9,
+                       "gridPos":  {
+                                       "y":  19,
+                                       "w":  24,
+                                       "x":  0,
+                                       "h":  9
+                                   },
+                       "datasource":  {
+                                          "type":  "postgres",
+                                          "uid":  "bankshield-postgres"
+                                      },
+                       "title":  "Gold | Fraud Evaluation Outcomes",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "editorMode":  "code",
+                                           "rawQuery":  true,
+                                           "datasource":  {
+                                                              "type":  "postgres",
+                                                              "uid":  "bankshield-postgres"
+                                                          },
+                                           "sql":  {
+                                                       "limit":  50,
+                                                       "columns":  [
+
+                                                                   ],
+                                                       "groupBy":  [
+
+                                                                   ]
+                                                   },
+                                           "rawSql":  "SELECT\n    channel AS \"Channel\",\n    SUM(true_positives)::bigint AS \"True Positives\",\n    SUM(false_positives)::bigint AS \"False Positives\",\n    SUM(false_negatives)::bigint AS \"False Negatives\",\n    SUM(true_negatives)::bigint AS \"True Negatives\"\nFROM analytics.gold_fraud_evaluation\nGROUP BY channel\nORDER BY channel;",
+                                           "format":  "table"
+                                       }
+                                   ],
+                       "type":  "barchart",
+                       "options":  {
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   },
+                                       "orientation":  "auto",
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "groupWidth":  0.7,
+                                       "barWidth":  0.97,
+                                       "xField":  "Channel",
+                                       "showValue":  "auto",
+                                       "stacking":  "none"
+                                   }
+                   }
+               ],
+    "time":  {
+                 "from":  "now-24h",
+                 "to":  "now"
+             },
+    "timepicker":  {
+
+                   },
+    "annotations":  {
+                        "list":  [
+
+                                 ]
+                    }
+}

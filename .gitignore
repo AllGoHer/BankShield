@@ -1,0 +1,50 @@
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local generated data
+data/*
+!data/.gitkeep
+!data/bronze/
+!data/silver/
+data/bronze/*
+!data/bronze/.gitkeep
+data/silver/*
+!data/silver/.gitkeep
+
+# Local backup
+.gitignore.backup
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated data files
+data/**/*.jsonl
+data/**/*.parquet
+data/**/*.sqlite3
+data/**/*.db
+
+# Local dashboard backups
+/grafana/provisioning/dashboards/*.backup-*

@@ -1,0 +1,11 @@
+﻿apiVersion: 1
+providers:
+  - name: BankShield
+    orgId: 1
+    folder: BankShield
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards
+
