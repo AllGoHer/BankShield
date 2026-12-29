@@ -245,6 +245,10 @@ BankShield incorpora un dashboard de Grafana con nueve paneles para supervisión
 
 La visualización complementa los procesos de persistencia y consulta de información.
 
+![Dashboard de Grafana de BankShield](docs/images/bankshield-grafana-dashboard.png)
+
+*Dashboard de observabilidad de BankShield: nueve paneles de supervisión operacional y analítica.*
+
 ## 10. Estructura del proyecto
 
 ```text
