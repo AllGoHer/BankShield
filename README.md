@@ -1,5 +1,6 @@
 # BANKSHIELD — Real-Time Banking Fraud Detection & Risk Analytics
 
+![image](https://github.com/user-attachments/assets/1b9441f4-ef15-4bad-b5dc-e9317280bb0b)
 **Plataforma local de ingeniería de datos para detección de fraude bancario, evaluación de riesgo transaccional y analítica en tiempo real.**
 
 <p align="center">
